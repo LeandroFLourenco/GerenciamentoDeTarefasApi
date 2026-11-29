@@ -1,11 +1,12 @@
 ﻿using GerenciamentoDeTarefasApi.Domain;
+using GerenciamentoDeTarefasApi.Interface;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace GerenciamentoDeTarefasApi.Repository
 {
-    public class TarefaRepository
+    public class TarefaRepository : ITarefaRepository
     {
         private readonly List<Tarefa> _tarefas = new();
         private int _proximoId = 1;
@@ -32,6 +33,6 @@ namespace GerenciamentoDeTarefasApi.Repository
         public List<Tarefa> Listar()
         {
             return _tarefas.ToList();
-        }
+        }        
     }
 }

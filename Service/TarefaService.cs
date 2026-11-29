@@ -1,16 +1,18 @@
 ﻿using GerenciamentoDeTarefasApi.Domain;
+using GerenciamentoDeTarefasApi.Interface;
 using GerenciamentoDeTarefasApi.Repository;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using static GerenciamentoDeTarefasApi.Repository.TarefaRepository;
 
 namespace GerenciamentoDeTarefasApi.Service
 {
     public class TarefaService
     {
-        private readonly TarefaRepository _repo;
+        private readonly ITarefaRepository _repo;
 
-        public TarefaService(TarefaRepository repo)
+        public TarefaService(ITarefaRepository repo)
         {
             _repo = repo;
         }
