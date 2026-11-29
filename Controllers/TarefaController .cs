@@ -52,24 +52,9 @@ namespace GerenciamentoDeTarefasApi.Controllers
         }
 
         [HttpPost("{id}/status")]
-        public IActionResult AlterarStatus(int id, int novoStatus)
+        public string AlterarStatus(int id, int novoStatus)
         {
-            try
-            {
-                return Ok(_service.AlterarStatus(id, novoStatus));
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            return _service.AlterarStatus(id, novoStatus);
         }        
     }
 }
