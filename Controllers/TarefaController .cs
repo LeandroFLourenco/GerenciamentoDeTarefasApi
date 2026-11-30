@@ -1,4 +1,5 @@
 ﻿using GerenciamentoDeTarefasApi.Domain;
+using GerenciamentoDeTarefasApi.DTO;
 using GerenciamentoDeTarefasApi.Service;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -19,7 +20,7 @@ namespace GerenciamentoDeTarefasApi.Controllers
         }
 
         [HttpPost]
-        public IActionResult Criar([FromBody] Tarefa tarefa)
+        public IActionResult Criar([FromBody] TarefaDTO tarefa)
         {
             try
             {

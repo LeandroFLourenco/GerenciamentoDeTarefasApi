@@ -1,4 +1,5 @@
 ﻿using GerenciamentoDeTarefasApi.Domain;
+using GerenciamentoDeTarefasApi.DTO;
 using GerenciamentoDeTarefasApi.Repository;
 using System;
 using System.Collections.Generic;
@@ -15,18 +16,22 @@ namespace GerenciamentoDeTarefasApi.Service
             _repo = repo;
         }
 
-        public Tarefa Criar(Tarefa tarefa)
+        public Tarefa Criar(TarefaDTO tarefa)
         {
             if (string.IsNullOrEmpty(tarefa.Titulo) || tarefa.Titulo.Trim().Length < 5)
                 throw new ArgumentException("O título não pode ser vazio e deve ter no mínimo 5 caracteres.");
 
-            tarefa.Titulo = tarefa.Titulo.Trim();
-            tarefa.DataDeCriacao = DateTime.Now;
-            tarefa.DataDeConclusao = null;
-            tarefa.Status = Status.Pendente;
+            var obj = new Tarefa
+            {
+                Titulo = tarefa.Titulo.Trim(),
+                Descricao = tarefa.Descricao,
+                DataDeCriacao = DateTime.Now,
+                DataDeConclusao = null,
+                Status = Status.Pendente
+            };            
 
-            _repo.Inserir(tarefa);
-            return tarefa;
+            _repo.Inserir(obj);
+            return obj;
         }
 
         public string AlterarStatus(int id, int novoStatus)
